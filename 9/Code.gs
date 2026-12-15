@@ -133,9 +133,9 @@ function createReservation_(parameters) {
       createdAt,
       date,
       period.label,
-      customer.name,
-      customer.phone,
-      customer.email
+      sheetSafeText_(customer.name),
+      sheetSafeText_(customer.phone),
+      sheetSafeText_(customer.email)
     ]);
     SpreadsheetApp.flush();
     reservation = {
@@ -191,15 +191,21 @@ function validateCustomer_(input) {
   return { name: name, phone: phone, email: email };
 }
 
+function sheetSafeText_(value) {
+  return /^[=+\-@]/.test(value) ? "'" + value : value;
+}
+
 function getBookedKeys_(startDate, endDate) {
   const sheet = getBookingSheet_();
   const lastRow = sheet.getLastRow();
   const booked = {};
   if (lastRow < 2) return booked;
 
-  const rows = sheet.getRange(2, 3, lastRow - 1, 2).getDisplayValues();
+  const rows = sheet.getRange(2, 3, lastRow - 1, 2).getValues();
   rows.forEach(function (row) {
-    const date = row[0];
+    const date = row[0] instanceof Date
+      ? Utilities.formatDate(row[0], TIME_ZONE, 'yyyy-MM-dd')
+      : String(row[0]);
     const periodLabel = row[1];
     const periodId = Object.keys(BOOKING_PERIODS).find(function (id) {
       return BOOKING_PERIODS[id].label === periodLabel;
@@ -217,6 +223,7 @@ function getBookingSpreadsheet_() {
       return SpreadsheetApp.openById(spreadsheetId);
     } catch (error) {
       console.error('無法開啟已設定的預約試算表：' + error);
+      throw new Error('無法開啟預約試算表，請管理者檢查試算表權限與設定。');
     }
   }
 
