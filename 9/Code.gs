@@ -54,12 +54,14 @@ function setupBookingSystem() {
 function getAvailability_(requestedWeekStart) {
   const today = Utilities.formatDate(new Date(), TIME_ZONE, 'yyyy-MM-dd');
   const currentWeekStart = getMonday_(today);
-  const minimumWeekStart = addDays_(currentWeekStart, -(BOOKING_WINDOW_WEEKS - 1) * 7);
   const maximumWeekStart = addDays_(currentWeekStart, (BOOKING_WINDOW_WEEKS - 1) * 7);
   const weekStart = requestedWeekStart ? String(requestedWeekStart) : currentWeekStart;
 
   if (!isIsoDate_(weekStart) || getMonday_(weekStart) !== weekStart) {
     throw new Error('週次資料無效，請重新載入頁面。');
+  }
+  if (weekStart < currentWeekStart || weekStart > maximumWeekStart) {
+    throw new Error('這個週次不在可預約期間，請重新選擇。');
   }
 
   const endDate = addDays_(weekStart, 6);
@@ -85,7 +87,7 @@ function getAvailability_(requestedWeekStart) {
   return {
     weekStart: weekStart,
     currentWeekStart: currentWeekStart,
-    minimumWeekStart: minimumWeekStart,
+    minimumWeekStart: currentWeekStart,
     maximumWeekStart: maximumWeekStart,
     slots: slots
   };
