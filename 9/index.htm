@@ -7,16 +7,16 @@
   <title>快閃店｜線上預約</title>
   <style>
     :root {
-      color-scheme: light;
-      --ink: #292a25;
-      --muted: #77786f;
-      --paper: #f5f2eb;
-      --surface: #fffefa;
-      --line: #e6e1d7;
-      --accent: #b55d43;
-      --green: #41845e;
-      --red: #d66b68;
-      --gray: #e8e8e5;
+      color-scheme: dark;
+      --ink: #eef2ff;
+      --muted: #99a2b7;
+      --paper: #151722;
+      --surface: #171925;
+      --line: #343a4e;
+      --accent: #4c8dff;
+      --green: #2f7bea;
+      --red: #dc5a5a;
+      --gray: #272b3a;
     }
 
     * { box-sizing: border-box; }
@@ -26,9 +26,7 @@
       min-height: 100vh;
       margin: 0;
       color: var(--ink);
-      background:
-        radial-gradient(#d9d3c7 0.65px, transparent 0.65px) 0 0 / 18px 18px,
-        var(--paper);
+      background: var(--paper);
       font-family: "Avenir Next", Avenir, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       line-height: 1.55;
     }
@@ -64,7 +62,7 @@
       border: 1px solid var(--line);
       border-radius: 16px;
       background: var(--surface);
-      box-shadow: 0 18px 46px #34382b0c;
+      box-shadow: 0 18px 46px #00000024;
     }
 
     .card h2 { margin: 0 0 7px; font-size: 1.2rem; }
@@ -76,10 +74,11 @@
       width: 100%;
       min-height: 48px;
       padding: 11px 13px;
-      border: 1px solid #dcd8ce;
+      border: 1px solid #3b4054;
       border-radius: 8px;
       outline: none;
-      background: #fff;
+      background: #0f111a;
+      color: var(--ink);
     }
     .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #b55d431b; }
     .field-email { grid-column: 1 / -1; }
@@ -117,7 +116,7 @@
       place-items: center;
       border: 1px solid var(--line);
       border-radius: 50%;
-      background: white;
+      background: #1d2030;
       font-size: 1.25rem;
     }
     .nav-button:hover:not(:disabled) { background: #f3f0e9; }
@@ -125,36 +124,37 @@
 
     .legend { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 0 0 18px; color: var(--muted); font-size: .78rem; }
     .legend-item { display: inline-flex; align-items: center; gap: 7px; }
-    .swatch { width: 13px; height: 13px; border: 1px solid #d8d6cf; border-radius: 4px; background: white; }
+    .swatch { width: 13px; height: 13px; border: 1px solid #4c5267; border-radius: 50%; background: #242837; }
     .swatch.expired { background: var(--gray); }
     .swatch.booked { border-color: var(--red); background: var(--red); }
     .swatch.selected { border-color: var(--green); background: var(--green); }
 
     .step-heading { margin: 18px 0 9px; font-size: .92rem; }
-    .date-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 9px; }
+    .date-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
     .date-button {
       display: grid;
+      grid-template-columns: 82px 110px 1fr;
       min-width: 0;
-      min-height: 82px;
-      align-content: center;
-      gap: 4px;
-      padding: 8px 4px;
-      border: 1px solid #e0ddd5;
+      min-height: 58px;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border: 1px solid #343a4e;
       border-radius: 8px;
-      background: white;
-      text-align: center;
+      background: #0f111a;
+      text-align: left;
       cursor: pointer;
       transition: border-color 140ms ease, transform 140ms ease;
     }
     .date-button:hover:not(:disabled) { transform: translateY(-1px); border-color: #9c9b90; }
     .date-button:disabled { cursor: not-allowed; }
     .date-button.is-selected { border-color: var(--green); background: var(--green); color: white; }
-    .date-button:disabled:not(.is-selected) { background: var(--gray); color: #77786f; }
+    .date-button:disabled:not(.is-selected) { background: #12141d; color: #6f7588; }
     .date-name { color: var(--muted); font-size: .72rem; }
     .date-value { font-size: .9rem; font-weight: 750; }
-    .date-availability { font-size: .67rem; }
+    .date-availability { justify-self: end; font-size: .67rem; }
     .date-button.is-selected .date-name { color: #ffffffd9; }
-    .period-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .period-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
     .period-placeholder { padding: 18px 12px; border: 1px dashed #d3cec2; border-radius: 8px; color: var(--muted); text-align: center; }
     .slot-button {
       display: grid;
@@ -163,9 +163,9 @@
       align-content: center;
       gap: 2px;
       padding: 6px 3px;
-      border: 1px solid #e0ddd5;
+      border: 1px solid #343a4e;
       border-radius: 8px;
-      background: white;
+      background: #242837;
       text-align: center;
       cursor: pointer;
       transition: border-color 140ms ease, transform 140ms ease;
@@ -182,7 +182,7 @@
     .selection {
       margin-top: 18px;
       padding: 13px 15px;
-      border: 1px dashed #d3cec2;
+      border: 1px dashed #464c61;
       border-radius: 8px;
       color: var(--muted);
       font-size: .86rem;
@@ -195,7 +195,7 @@
 
     .status-banner { margin-top: 15px; padding: 13px 15px; border-radius: 8px; background: #edf4ee; color: #286744; font-size: .88rem; }
     .status-banner.warning { background: #fff3e4; color: #81511e; }
-    footer { margin-top: 42px; padding-top: 17px; border-top: 1px solid #ded9ce; color: var(--muted); font-size: .75rem; }
+    footer { margin-top: 42px; padding-top: 17px; border-top: 1px solid #343a4e; color: var(--muted); font-size: .75rem; }
 
     .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
     .hidden { display: none !important; }
@@ -208,8 +208,8 @@
       .intro h1 { font-size: clamp(2.25rem, 11vw, 3.5rem); }
       .intro-copy { font-size: .88rem; }
       .card { border-radius: 12px; }
-      .date-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .date-button { min-height: 72px; }
+      .date-grid { grid-template-columns: 1fr; gap: 8px; }
+      .date-button { grid-template-columns: 54px 82px 1fr; min-height: 58px; padding: 8px 10px; }
       .period-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .slot-button { min-height: 62px; padding: 8px 5px; }
       .slot-name { font-size: .85rem; }
@@ -333,7 +333,8 @@
       { id: 'h16', label: '16:00', time: '16:00–17:00' },
       { id: 'h17', label: '17:00', time: '17:00–18:00' },
       { id: 'h18', label: '18:00', time: '18:00–19:00' },
-      { id: 'h19', label: '19:00', time: '19:00–20:00' }
+      { id: 'h19', label: '19:00', time: '19:00–20:00' },
+      { id: 'h20', label: '20:00', time: '20:00–21:00' }
     ];
     const DAY_NAMES = ['週一', '週二', '週三', '週四', '週五', '週六', '週日'];
 

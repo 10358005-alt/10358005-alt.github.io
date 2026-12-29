@@ -15,7 +15,8 @@ const BOOKING_PERIODS = {
   h16: { label: '16:00', start: '16:00' },
   h17: { label: '17:00', start: '17:00' },
   h18: { label: '18:00', start: '18:00' },
-  h19: { label: '19:00', start: '19:00' }
+  h19: { label: '19:00', start: '19:00' },
+  h20: { label: '20:00', start: '20:00' }
 };
 
 function doGet() {
