@@ -447,7 +447,7 @@
         availability.textContent = availableCount ? `${availableCount} 個時段可預約` : unavailableLabel;
         dateButton.append(dayName, dayDate, availability);
         dateButton.addEventListener('click', () => {
-          selectedSlot = { date: date, period: null };
+          if (selectedSlot?.date !== date) selectedSlot = { date: date, period: null };
           drawCalendar();
         });
         elements.dateGrid.append(dateButton);
