@@ -129,7 +129,7 @@
     .swatch { width: 13px; height: 13px; border: 1px solid #d8d6cf; border-radius: 4px; background: white; }
     .swatch.expired { background: var(--gray); }
     .swatch.booked { border-color: var(--red); background: var(--red); }
-    .swatch.selected { border-color: var(--red); background: var(--red); }
+    .swatch.selected { border-color: var(--green); background: var(--green); }
 
     .step-heading { margin: 18px 0 9px; font-size: .92rem; }
     .date-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
@@ -150,7 +150,7 @@
     }
     .date-button:hover:not(:disabled) { transform: translateY(-1px); border-color: #9c9b90; }
     .date-button:disabled { cursor: not-allowed; }
-    .date-button.is-selected { border-color: var(--red); background: var(--red); color: white; }
+    .date-button.is-selected { border-color: var(--green); background: var(--green); color: white; }
     .date-button:disabled:not(.is-selected) { background: var(--gray); color: #77786f; }
     .date-name { color: var(--muted); font-size: .72rem; }
     .date-value { font-size: .9rem; font-weight: 750; }
@@ -176,7 +176,7 @@
     .slot-button:disabled { cursor: not-allowed; }
     .slot-button.is-expired { border-color: #e2e2df; background: var(--gray); color: #92938d; }
     .slot-button.is-booked { border-color: var(--red); background: var(--red); color: white; }
-    .slot-button.is-selected { border-color: var(--red); background: var(--red); color: white; }
+    .slot-button.is-selected { border-color: var(--green); background: var(--green); color: white; }
     .slot-name { font-size: .79rem; font-weight: 750; }
     .slot-time { font-size: .63rem; opacity: .82; }
     .loading { padding: 38px 12px; color: var(--muted); text-align: center; }
