@@ -132,26 +132,18 @@
     .swatch.selected { border-color: var(--green); background: var(--green); }
 
     .step-heading { margin: 18px 0 9px; font-size: .92rem; }
-    .calendar-content {
-      display: grid;
-      grid-template-columns: 150px minmax(0, 1fr);
-      gap: 18px;
-      align-items: start;
-    }
-    .date-column, .period-column { min-width: 0; }
-    .date-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .date-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 9px; }
     .date-button {
       display: grid;
-      grid-template-columns: 58px 1fr;
       min-width: 0;
-      min-height: 64px;
+      min-height: 82px;
       align-content: center;
       gap: 4px;
-      padding: 8px 10px;
+      padding: 8px 4px;
       border: 1px solid #e0ddd5;
       border-radius: 8px;
       background: white;
-      text-align: left;
+      text-align: center;
       cursor: pointer;
       transition: border-color 140ms ease, transform 140ms ease;
     }
@@ -161,7 +153,7 @@
     .date-button:disabled:not(.is-selected) { background: var(--gray); color: #77786f; }
     .date-name { color: var(--muted); font-size: .72rem; }
     .date-value { font-size: .9rem; font-weight: 750; }
-    .date-availability { grid-column: 2; font-size: .67rem; }
+    .date-availability { font-size: .67rem; }
     .date-button.is-selected .date-name { color: #ffffffd9; }
     .period-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
     .period-placeholder { padding: 18px 12px; border: 1px dashed #d3cec2; border-radius: 8px; color: var(--muted); text-align: center; }
@@ -217,10 +209,9 @@
       .intro h1 { font-size: clamp(2.25rem, 11vw, 3.5rem); }
       .intro-copy { font-size: .88rem; }
       .card { border-radius: 12px; }
-      .calendar-content { grid-template-columns: 1fr; gap: 10px; }
-      .date-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .date-button { grid-template-columns: 48px 1fr; min-height: 72px; }
-      .period-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .date-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+      .date-button { min-height: 68px; padding: 6px 2px; }
+      .period-grid { grid-template-columns: 1fr; gap: 8px; }
       .slot-button { min-height: 62px; padding: 8px 5px; }
       .slot-name { font-size: .85rem; }
       .slot-time { font-size: .72rem; }
@@ -305,17 +296,11 @@
         <span class="legend-item"><span class="swatch selected"></span>已選擇</span>
       </div>
 
-      <div class="calendar-content">
-        <div class="date-column">
-          <h3 class="step-heading">1. 選擇日期</h3>
-          <div id="dateGrid" class="date-grid" aria-label="選擇預約日期" aria-live="polite"></div>
-        </div>
-        <div class="period-column">
-          <h3 class="step-heading">2. 選擇時段</h3>
-          <div id="periodGrid" class="period-grid" aria-label="選擇預約時段" aria-live="polite">
-            <div class="period-placeholder">請先選擇日期。</div>
-          </div>
-        </div>
+      <h3 class="step-heading">1. 選擇日期</h3>
+      <div id="dateGrid" class="date-grid" aria-label="選擇預約日期" aria-live="polite"></div>
+      <h3 class="step-heading">2. 選擇時段</h3>
+      <div id="periodGrid" class="period-grid" aria-label="選擇預約時段" aria-live="polite">
+        <div class="period-placeholder">請先選擇日期。</div>
       </div>
       <div class="selection" id="selectionSummary">請先選擇日期，再選擇時段。</div>
       <div class="slot-footer">
