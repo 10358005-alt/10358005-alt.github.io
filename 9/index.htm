@@ -365,6 +365,30 @@
     let slotAvailability = [];
     let busy = false;
     const pendingRequests = new Map();
+    const LOCAL_RESERVATIONS_KEY = 'popup-store-local-reservations';
+
+    function loadLocalReservations() {
+      try {
+        const value = JSON.parse(window.localStorage.getItem(LOCAL_RESERVATIONS_KEY) || '[]');
+        return new Set(Array.isArray(value) ? value : []);
+      } catch (error) {
+        return new Set();
+      }
+    }
+
+    let localReservations = loadLocalReservations();
+
+    function saveLocalReservation(date, periodId) {
+      localReservations.add(`${date}|${periodId}`);
+      try {
+        window.localStorage.setItem(
+          LOCAL_RESERVATIONS_KEY,
+          JSON.stringify(Array.from(localReservations))
+        );
+      } catch (error) {
+        // localStorage may be unavailable in restricted browsing modes.
+      }
+    }
 
     function setMessage(element, text, type = '') {
       element.textContent = text;
@@ -440,6 +464,7 @@
     });
 
     function statusFor(date, periodId) {
+      if (localReservations.has(`${date}|${periodId}`)) return 'booked';
       return slotAvailability.find((slot) => slot.date === date && slot.period === periodId)?.status || 'expired';
     }
 
@@ -491,7 +516,7 @@
       } else {
         PERIODS.forEach((period) => {
           const status = statusFor(selectedSlot.date, period.id);
-          const isSelected = selectedSlot.period === period.id;
+          const isSelected = selectedSlot.period === period.id && status !== 'booked';
           const button = document.createElement('button');
           button.type = 'button';
           button.className = `slot-button ${status === 'expired' ? 'is-expired' : ''} ${status === 'booked' ? 'is-booked' : ''} ${isSelected ? 'is-selected' : ''}`;
@@ -607,14 +632,17 @@
       drawCalendar();
 
       try {
+        const reservedDate = selectedSlot.date;
+        const reservedPeriod = selectedSlot.period;
         const result = await requestGas({
           action: 'reserve',
           name: customer.name,
           phone: customer.phone,
           email: customer.email,
-          date: selectedSlot.date,
-          period: selectedSlot.period
+          date: reservedDate,
+          period: reservedPeriod
         });
+        saveLocalReservation(reservedDate, reservedPeriod);
         selectedSlot = null;
         const notificationFailed = result.notificationSent === false;
         setBookingMessage(
