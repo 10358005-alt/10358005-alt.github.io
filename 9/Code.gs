@@ -279,7 +279,7 @@ function createPostResponse_(requestId, response) {
   }).replace(/[<>&\u2028\u2029]/g, function (character) {
     return '\\u' + character.charCodeAt(0).toString(16).padStart(4, '0');
   });
-  const html = '<!doctype html><meta charset="utf-8"><script>window.parent.postMessage(' +
+  const html = '<!doctype html><meta charset="utf-8"><script>window.top.postMessage(' +
     message +
     ', "*");</script>';
   return HtmlService.createHtmlOutput(html)
