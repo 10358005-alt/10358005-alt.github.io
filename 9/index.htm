@@ -130,18 +130,38 @@
     .swatch.booked { border-color: var(--red); background: var(--red); }
     .swatch.selected { border-color: var(--green); background: var(--green); }
 
-    .slot-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 9px; }
-    .day-column { min-width: 0; }
-    .day-heading { min-height: 63px; margin-bottom: 7px; padding: 9px 5px; border-radius: 8px; background: #f5f2eb; text-align: center; }
-    .day-name { display: block; color: var(--muted); font-size: .72rem; }
-    .day-date { display: block; font-size: .9rem; font-weight: 750; }
+    .step-heading { margin: 18px 0 9px; font-size: .92rem; }
+    .date-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 9px; }
+    .date-button {
+      display: grid;
+      min-width: 0;
+      min-height: 82px;
+      align-content: center;
+      gap: 4px;
+      padding: 8px 4px;
+      border: 1px solid #e0ddd5;
+      border-radius: 8px;
+      background: white;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 140ms ease, transform 140ms ease;
+    }
+    .date-button:hover:not(:disabled) { transform: translateY(-1px); border-color: #9c9b90; }
+    .date-button:disabled { cursor: not-allowed; }
+    .date-button.is-selected { border-color: var(--green); background: var(--green); color: white; }
+    .date-button:disabled:not(.is-selected) { background: var(--gray); color: #77786f; }
+    .date-name { color: var(--muted); font-size: .72rem; }
+    .date-value { font-size: .9rem; font-weight: 750; }
+    .date-availability { font-size: .67rem; }
+    .date-button.is-selected .date-name { color: #ffffffd9; }
+    .period-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .period-placeholder { padding: 18px 12px; border: 1px dashed #d3cec2; border-radius: 8px; color: var(--muted); text-align: center; }
     .slot-button {
       display: grid;
       width: 100%;
-      min-height: 68px;
+      min-height: 76px;
       align-content: center;
       gap: 2px;
-      margin-bottom: 7px;
       padding: 6px 3px;
       border: 1px solid #e0ddd5;
       border-radius: 8px;
@@ -184,21 +204,16 @@
     @media (max-width: 720px) {
       .page { width: min(100% - 28px, 540px); padding-top: 24px; }
       .topbar { margin-bottom: 55px; }
-      .slot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
-      .day-column { padding: 8px; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
-      .day-heading { min-height: 45px; display: flex; align-items: center; justify-content: space-between; padding: 5px 8px; }
-      .day-name, .day-date { display: inline; }
-      .day-name { font-size: .76rem; }
-      .day-date { font-size: .82rem; }
-      .slot-button { min-height: 55px; }
+      .date-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .date-button { min-height: 68px; }
+      .period-grid { grid-template-columns: 1fr; gap: 8px; }
+      .slot-button { min-height: 60px; }
     }
     @media (max-width: 430px) {
       .form-grid { grid-template-columns: 1fr; }
       .field-email { grid-column: auto; }
       .calendar-header { align-items: flex-start; }
       .calendar-heading { font-size: 1.12rem; }
-      .slot-grid { gap: 8px; }
-      .day-column { padding: 6px; }
       .slot-footer { flex-direction: column; }
       .confirm-button { width: 100%; }
     }
@@ -246,7 +261,7 @@
     <section class="card calendar hidden" id="calendarPanel" aria-labelledby="calendar-title">
       <div class="week-nav calendar-header">
         <div>
-          <h2 class="calendar-heading" id="calendar-title">選擇預約時段</h2>
+          <h2 class="calendar-heading" id="calendar-title">選擇預約日期與時段</h2>
           <p class="calendar-subtitle" id="weekLabel">載入週次中…</p>
         </div>
         <div class="nav-controls" aria-label="切換週次">
@@ -262,8 +277,13 @@
         <span class="legend-item"><span class="swatch selected"></span>已選擇</span>
       </div>
 
-      <div id="slotGrid" class="slot-grid" aria-live="polite"></div>
-      <div class="selection" id="selectionSummary">請選擇一個時段。</div>
+      <h3 class="step-heading">1. 選擇日期</h3>
+      <div id="dateGrid" class="date-grid" aria-label="選擇預約日期" aria-live="polite"></div>
+      <h3 class="step-heading">2. 選擇時段</h3>
+      <div id="periodGrid" class="period-grid" aria-label="選擇預約時段" aria-live="polite">
+        <div class="period-placeholder">請先選擇日期。</div>
+      </div>
+      <div class="selection" id="selectionSummary">請先選擇日期，再選擇時段。</div>
       <div class="slot-footer">
         <div>
           <p class="privacy-note">送出即表示同意將聯絡資料用於本次預約通知。預約成功後，管理者會收到 Email 通知。</p>
@@ -297,7 +317,8 @@
       loginMessage: document.getElementById('loginMessage'),
       calendarPanel: document.getElementById('calendarPanel'),
       weekLabel: document.getElementById('weekLabel'),
-      slotGrid: document.getElementById('slotGrid'),
+      dateGrid: document.getElementById('dateGrid'),
+      periodGrid: document.getElementById('periodGrid'),
       selectionSummary: document.getElementById('selectionSummary'),
       confirmButton: document.getElementById('confirmButton'),
       bookingMessage: document.getElementById('bookingMessage'),
@@ -397,33 +418,60 @@
       elements.weekLabel.textContent = formatWeekLabel(currentWeekStart);
       elements.previousWeek.disabled = currentWeekStart <= minimumWeekStart;
       elements.nextWeek.disabled = currentWeekStart >= maximumWeekStart;
-      elements.slotGrid.replaceChildren();
+      elements.dateGrid.replaceChildren();
 
       for (let day = 0; day < 7; day += 1) {
         const date = addDays(currentWeekStart, day);
-        const column = document.createElement('div');
-        column.className = 'day-column';
-
-        const heading = document.createElement('div');
-        heading.className = 'day-heading';
+        const statuses = PERIODS.map((period) => statusFor(date, period.id));
+        const availableCount = statuses.filter((status) => status === 'available').length;
+        const unavailableLabel = statuses.every((status) => status === 'expired')
+          ? '已過期'
+          : statuses.every((status) => status === 'booked') ? '已額滿' : '無可預約時段';
+        const dateButton = document.createElement('button');
+        dateButton.type = 'button';
+        dateButton.className = `date-button ${selectedSlot?.date === date ? 'is-selected' : ''}`;
+        dateButton.disabled = availableCount === 0 || busy;
+        dateButton.setAttribute('aria-pressed', String(selectedSlot?.date === date));
+        dateButton.setAttribute(
+          'aria-label',
+          `${date} ${DAY_NAMES[day]} ${availableCount ? `${availableCount} 個時段可預約` : unavailableLabel}`
+        );
         const dayName = document.createElement('span');
-        dayName.className = 'day-name';
+        dayName.className = 'date-name';
         dayName.textContent = DAY_NAMES[day];
         const dayDate = document.createElement('span');
-        dayDate.className = 'day-date';
+        dayDate.className = 'date-value';
         dayDate.textContent = formatDate(date);
-        heading.append(dayName, dayDate);
-        column.append(heading);
+        const availability = document.createElement('span');
+        availability.className = 'date-availability';
+        availability.textContent = availableCount ? `${availableCount} 個時段可預約` : unavailableLabel;
+        dateButton.append(dayName, dayDate, availability);
+        dateButton.addEventListener('click', () => {
+          selectedSlot = { date: date, period: null };
+          drawCalendar();
+        });
+        elements.dateGrid.append(dateButton);
+      }
 
+      elements.periodGrid.replaceChildren();
+      if (!selectedSlot) {
+        const placeholder = document.createElement('div');
+        placeholder.className = 'period-placeholder';
+        placeholder.textContent = '請先選擇日期。';
+        elements.periodGrid.append(placeholder);
+      } else {
         PERIODS.forEach((period) => {
-          const status = statusFor(date, period.id);
-          const isSelected = selectedSlot?.date === date && selectedSlot?.period === period.id;
+          const status = statusFor(selectedSlot.date, period.id);
+          const isSelected = selectedSlot.period === period.id;
           const button = document.createElement('button');
           button.type = 'button';
           button.className = `slot-button ${status === 'expired' ? 'is-expired' : ''} ${status === 'booked' ? 'is-booked' : ''} ${isSelected ? 'is-selected' : ''}`;
           button.disabled = status !== 'available' || busy;
           button.setAttribute('aria-pressed', String(isSelected));
-          button.setAttribute('aria-label', `${date} ${period.label} ${status === 'available' ? (isSelected ? '已選擇' : '可預約') : status === 'booked' ? '已預約' : '已過期'}`);
+          button.setAttribute(
+            'aria-label',
+            `${selectedSlot.date} ${period.label} ${status === 'available' ? (isSelected ? '已選擇' : '可預約') : status === 'booked' ? '已預約' : '已過期'}`
+          );
 
           const periodName = document.createElement('span');
           periodName.className = 'slot-name';
@@ -432,17 +480,12 @@
           periodTime.className = 'slot-time';
           periodTime.textContent = period.time;
           button.append(periodName, periodTime);
-
-          if (status === 'available') {
-            button.addEventListener('click', () => {
-              selectedSlot = { date, period: period.id };
-              updateSelection();
-              drawCalendar();
-            });
-          }
-          column.append(button);
+          button.addEventListener('click', () => {
+            selectedSlot.period = period.id;
+            drawCalendar();
+          });
+          elements.periodGrid.append(button);
         });
-        elements.slotGrid.append(column);
       }
 
       updateSelection();
@@ -450,7 +493,12 @@
 
     function updateSelection() {
       if (!selectedSlot) {
-        elements.selectionSummary.textContent = '請選擇一個時段。';
+        elements.selectionSummary.textContent = '請先選擇日期，再選擇時段。';
+        elements.confirmButton.disabled = true;
+        return;
+      }
+      if (!selectedSlot.period) {
+        elements.selectionSummary.textContent = `已選日期：${formatDate(selectedSlot.date, { year: 'numeric' })}，請選擇時段。`;
         elements.confirmButton.disabled = true;
         return;
       }
@@ -463,21 +511,31 @@
     }
 
     async function loadWeek(weekStart = '') {
-      elements.slotGrid.innerHTML = '<div class="loading">正在確認可預約時段…</div>';
+      elements.dateGrid.innerHTML = '<div class="loading">正在確認可預約日期…</div>';
+      elements.periodGrid.replaceChildren();
       try {
         const response = await requestGas({ action: 'availability', weekStart });
         currentWeekStart = response.weekStart;
         minimumWeekStart = response.minimumWeekStart;
         maximumWeekStart = response.maximumWeekStart;
         slotAvailability = response.slots;
-        if (selectedSlot && weekStartMonday(selectedSlot.date) !== currentWeekStart) selectedSlot = null;
+        if (selectedSlot) {
+          if (weekStartMonday(selectedSlot.date) !== currentWeekStart) {
+            selectedSlot = null;
+          } else if (!PERIODS.some((period) => statusFor(selectedSlot.date, period.id) === 'available')) {
+            selectedSlot = null;
+          } else if (selectedSlot.period && statusFor(selectedSlot.date, selectedSlot.period) !== 'available') {
+            selectedSlot.period = null;
+          }
+        }
         drawCalendar();
       } catch (error) {
-        elements.slotGrid.replaceChildren();
+        elements.dateGrid.replaceChildren();
         const message = document.createElement('div');
         message.className = 'loading';
         message.textContent = error.message;
-        elements.slotGrid.append(message);
+        elements.dateGrid.append(message);
+        elements.periodGrid.replaceChildren();
       }
     }
 
@@ -512,7 +570,7 @@
     });
 
     elements.confirmButton.addEventListener('click', async () => {
-      if (!customer || !selectedSlot || busy) return;
+      if (!customer || !selectedSlot || !selectedSlot.period || busy) return;
       busy = true;
       elements.confirmButton.disabled = true;
       elements.confirmButton.textContent = '送出中…';
