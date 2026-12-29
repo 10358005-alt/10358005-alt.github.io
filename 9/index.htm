@@ -129,31 +129,32 @@
     .swatch { width: 13px; height: 13px; border: 1px solid #d8d6cf; border-radius: 4px; background: white; }
     .swatch.expired { background: var(--gray); }
     .swatch.booked { border-color: var(--red); background: var(--red); }
-    .swatch.selected { border-color: var(--green); background: var(--green); }
+    .swatch.selected { border-color: var(--red); background: var(--red); }
 
     .step-heading { margin: 18px 0 9px; font-size: .92rem; }
-    .date-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 9px; }
+    .date-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
     .date-button {
       display: grid;
+      grid-template-columns: 82px 110px 1fr;
       min-width: 0;
-      min-height: 82px;
-      align-content: center;
-      gap: 4px;
-      padding: 8px 4px;
+      min-height: 58px;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
       border: 1px solid #e0ddd5;
       border-radius: 8px;
       background: white;
-      text-align: center;
+      text-align: left;
       cursor: pointer;
       transition: border-color 140ms ease, transform 140ms ease;
     }
     .date-button:hover:not(:disabled) { transform: translateY(-1px); border-color: #9c9b90; }
     .date-button:disabled { cursor: not-allowed; }
-    .date-button.is-selected { border-color: var(--green); background: var(--green); color: white; }
+    .date-button.is-selected { border-color: var(--red); background: var(--red); color: white; }
     .date-button:disabled:not(.is-selected) { background: var(--gray); color: #77786f; }
     .date-name { color: var(--muted); font-size: .72rem; }
     .date-value { font-size: .9rem; font-weight: 750; }
-    .date-availability { font-size: .67rem; }
+    .date-availability { justify-self: end; font-size: .67rem; }
     .date-button.is-selected .date-name { color: #ffffffd9; }
     .period-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
     .period-placeholder { padding: 18px 12px; border: 1px dashed #d3cec2; border-radius: 8px; color: var(--muted); text-align: center; }
@@ -175,7 +176,7 @@
     .slot-button:disabled { cursor: not-allowed; }
     .slot-button.is-expired { border-color: #e2e2df; background: var(--gray); color: #92938d; }
     .slot-button.is-booked { border-color: var(--red); background: var(--red); color: white; }
-    .slot-button.is-selected { border-color: var(--green); background: var(--green); color: white; }
+    .slot-button.is-selected { border-color: var(--red); background: var(--red); color: white; }
     .slot-name { font-size: .79rem; font-weight: 750; }
     .slot-time { font-size: .63rem; opacity: .82; }
     .loading { padding: 38px 12px; color: var(--muted); text-align: center; }
@@ -209,8 +210,8 @@
       .intro h1 { font-size: clamp(2.25rem, 11vw, 3.5rem); }
       .intro-copy { font-size: .88rem; }
       .card { border-radius: 12px; }
-      .date-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
-      .date-button { min-height: 68px; padding: 6px 2px; }
+      .date-grid { grid-template-columns: 1fr; gap: 8px; }
+      .date-button { grid-template-columns: 54px 82px 1fr; min-height: 58px; padding: 8px 10px; }
       .period-grid { grid-template-columns: 1fr; gap: 8px; }
       .slot-button { min-height: 62px; padding: 8px 5px; }
       .slot-name { font-size: .85rem; }
