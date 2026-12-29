@@ -5,9 +5,17 @@ const BOOKING_SHEET_NAME = '預約紀錄';
 const BOOKING_WINDOW_WEEKS = 12;
 
 const BOOKING_PERIODS = {
-  morning: { label: '早上', start: '09:00' },
-  afternoon: { label: '下午', start: '13:00' },
-  evening: { label: '晚上', start: '17:00' }
+  h09: { label: '09:00', start: '09:00' },
+  h10: { label: '10:00', start: '10:00' },
+  h11: { label: '11:00', start: '11:00' },
+  h12: { label: '12:00', start: '12:00' },
+  h13: { label: '13:00', start: '13:00' },
+  h14: { label: '14:00', start: '14:00' },
+  h15: { label: '15:00', start: '15:00' },
+  h16: { label: '16:00', start: '16:00' },
+  h17: { label: '17:00', start: '17:00' },
+  h18: { label: '18:00', start: '18:00' },
+  h19: { label: '19:00', start: '19:00' }
 };
 
 function doGet() {

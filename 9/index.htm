@@ -22,7 +22,7 @@
     * { box-sizing: border-box; }
 
     body {
-      min-width: 320px;
+      min-width: 0;
       min-height: 100vh;
       margin: 0;
       color: var(--ink);
@@ -203,19 +203,37 @@
 
     @media (max-width: 720px) {
       .page { width: min(100% - 28px, 540px); padding-top: 24px; }
-      .topbar { margin-bottom: 55px; }
+      .topbar { margin-bottom: 28px; }
+      .intro { margin-bottom: 22px; }
+      .intro h1 { font-size: clamp(2.25rem, 11vw, 3.5rem); }
+      .intro-copy { font-size: .88rem; }
+      .card { border-radius: 12px; }
       .date-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .date-button { min-height: 68px; }
-      .period-grid { grid-template-columns: 1fr; gap: 8px; }
-      .slot-button { min-height: 60px; }
+      .date-button { min-height: 72px; }
+      .period-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .slot-button { min-height: 62px; padding: 8px 5px; }
+      .slot-name { font-size: .85rem; }
+      .slot-time { font-size: .72rem; }
+      .legend { gap: 8px 12px; }
+      .calendar-header { position: relative; padding-right: 92px; }
+      .nav-controls { position: absolute; right: 0; top: 0; }
     }
     @media (max-width: 430px) {
+      .page { width: calc(100% - 20px); padding: 16px 0 36px; }
+      .topbar { margin-bottom: 18px; }
+      .brand { font-size: .72rem; }
+      .edition { font-size: .72rem; }
+      .eyebrow { margin-bottom: 8px; font-size: .68rem; }
+      .intro h1 { margin-bottom: 10px; }
+      .card { padding: 18px 14px; }
       .form-grid { grid-template-columns: 1fr; }
       .field-email { grid-column: auto; }
       .calendar-header { align-items: flex-start; }
       .calendar-heading { font-size: 1.12rem; }
-      .slot-footer { flex-direction: column; }
+      .slot-footer { flex-direction: column; gap: 12px; }
       .confirm-button { width: 100%; }
+      .nav-button { width: 38px; height: 38px; }
+      .selection { font-size: .82rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -305,9 +323,17 @@
     const GAS_RESPONSE_ORIGIN = /^https:\/\/(?:[a-z0-9-]+-)?script\.googleusercontent\.com$/;
     const TIMEZONE = 'Asia/Taipei';
     const PERIODS = [
-      { id: 'morning', label: '早上', time: '09:00–12:00' },
-      { id: 'afternoon', label: '下午', time: '13:00–16:00' },
-      { id: 'evening', label: '晚上', time: '17:00–20:00' }
+      { id: 'h09', label: '09:00', time: '09:00–10:00' },
+      { id: 'h10', label: '10:00', time: '10:00–11:00' },
+      { id: 'h11', label: '11:00', time: '11:00–12:00' },
+      { id: 'h12', label: '12:00', time: '12:00–13:00' },
+      { id: 'h13', label: '13:00', time: '13:00–14:00' },
+      { id: 'h14', label: '14:00', time: '14:00–15:00' },
+      { id: 'h15', label: '15:00', time: '15:00–16:00' },
+      { id: 'h16', label: '16:00', time: '16:00–17:00' },
+      { id: 'h17', label: '17:00', time: '17:00–18:00' },
+      { id: 'h18', label: '18:00', time: '18:00–19:00' },
+      { id: 'h19', label: '19:00', time: '19:00–20:00' }
     ];
     const DAY_NAMES = ['週一', '週二', '週三', '週四', '週五', '週六', '週日'];
 
@@ -475,7 +501,7 @@
 
           const periodName = document.createElement('span');
           periodName.className = 'slot-name';
-          periodName.textContent = isSelected ? '已選擇' : status === 'booked' ? '已預約' : status === 'expired' ? '已過期' : period.label;
+          periodName.textContent = isSelected ? '已選擇' : status === 'booked' ? '已預約' : status === 'expired' ? '已過期' : '整點預約';
           const periodTime = document.createElement('span');
           periodTime.className = 'slot-time';
           periodTime.textContent = period.time;
@@ -506,7 +532,7 @@
       elements.selectionSummary.replaceChildren();
       const label = document.createElement('strong');
       label.textContent = '準備預約：';
-      elements.selectionSummary.append(label, ` ${formatDate(selectedSlot.date, { year: 'numeric' })}（${DAY_NAMES[(dateFromIso(selectedSlot.date).getUTCDay() + 6) % 7]}）${period.label} ${period.time}`);
+      elements.selectionSummary.append(label, ` ${formatDate(selectedSlot.date, { year: 'numeric' })}（${DAY_NAMES[(dateFromIso(selectedSlot.date).getUTCDay() + 6) % 7]}）${period.time}`);
       elements.confirmButton.disabled = busy;
     }
 
